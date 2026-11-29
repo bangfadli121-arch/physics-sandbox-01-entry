@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Physics Sandbox — build, drop &amp; smash</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #1c2733; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  #stage { position: fixed; inset: 0; }
+  #game { position: absolute; display: block; touch-action: none; box-shadow: 0 0 0 1px rgba(0,0,0,.35), 0 12px 40px rgba(0,0,0,.45); }
+  /* Top toolbar: title + build tools + demo buttons, always visible. */
+  #hud-top { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); z-index: 5;
+    display: flex; flex-direction: column; gap: 6px; align-items: center; width: min(1240px, 96vw); }
+  #titlebar { display: flex; align-items: baseline; gap: 10px; background: rgba(16,24,36,.88); color: #fff;
+    border-radius: 12px; padding: 6px 16px; box-shadow: 0 4px 16px rgba(0,0,0,.35); }
+  #titlebar h1 { margin: 0; font-size: 20px; letter-spacing: .5px; }
+  #titlebar h1 .accent { color: #ffd23e; }
+  #titlebar .tagline { font-size: 12px; color: #bcd3e6; }
+  #toolbar { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center;
+    background: rgba(16,24,36,.88); border-radius: 12px; padding: 7px 10px; box-shadow: 0 4px 16px rgba(0,0,0,.35); }
+  .tool-btn { display: flex; flex-direction: column; align-items: center; gap: 1px; min-width: 58px;
+    padding: 5px 6px 4px; border: 2px solid transparent; border-radius: 9px; cursor: pointer;
+    background: #26374a; color: #eaf2f9; font-family: inherit; }
+  .tool-btn:hover { background: #32465e; }
+  .tool-btn.active { background: #ffd23e; color: #231a05; border-color: #fff3b0; }
+  .tool-icon { font-size: 19px; line-height: 1; }
+  .tool-label { font-size: 11px; font-weight: 600; }
+  #actions { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+  .action-btn { padding: 7px 12px; border: none; border-radius: 9px; cursor: pointer; font-family: inherit;
+    font-size: 13px; font-weight: 700; background: #2f6db3; color: #fff; box-shadow: 0 3px 10px rgba(0,0,0,.3); }
+  .action-btn:hover { filter: brightness(1.15); }
+  .action-btn.warn { background: #b3402f; }
+  .action-btn.gold { background: #d9a400; color: #231a05; }
+  /* Bottom status bar: parts, score, hint, pause/gravity/sound. */
+  #hud-bottom { position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); z-index: 5;
+    display: flex; gap: 8px; align-items: center; width: min(1240px, 96vw); justify-content: center; flex-wrap: wrap; }
+  .pill { background: rgba(16,24,36,.88); color: #fff; border-radius: 999px; padding: 7px 14px;
+    font-size: 13px; font-weight: 600; box-shadow: 0 3px 10px rgba(0,0,0,.3); white-space: nowrap; }
+  .pill.hot { background: #2e7d32; }
+  #hud-hint { color: #ffe98a; }
+  .mini-btn { border: none; border-radius: 999px; padding: 7px 13px; font-family: inherit; font-size: 13px;
+    font-weight: 700; cursor: pointer; background: rgba(16,24,36,.88); color: #fff; box-shadow: 0 3px 10px rgba(0,0,0,.3); }
+  .mini-btn:hover { background: #2f4a63; }
+  #status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="game" aria-label="Physics Sandbox: build structures from boxes, planks, balls and wheels, then knock them down with a wrecking ball or a bomb"></canvas>
+  <div id="hud-top">
+    <div id="titlebar">
+      <h1>⚙️ Physics <span class="accent">Sandbox</span></h1>
+      <span class="tagline">build it · drop it · smash it</span>
+    </div>
+    <div id="toolbar" role="toolbar" aria-label="Build tools"></div>
+    <div id="actions">
+      <button class="action-btn gold" id="btn-tower" type="button">🏰 Tower</button>
+      <button class="action-btn" id="btn-ball" type="button">🏗️ Wrecking Ball</button>
+      <button class="action-btn" id="btn-cart" type="button">🛒 Cart &amp; Ramp</button>
+      <button class="action-btn" id="btn-bridge" type="button">🌉 Bridge</button>
+      <button class="action-btn warn" id="btn-clear" type="button">🧹 Clear All</button>
+    </div>
+  </div>
+  <div id="hud-bottom">
+    <span class="pill" id="hud-parts">0 parts</span>
+    <span class="pill" id="hud-score">Collapse: —</span>
+    <span class="pill" id="hud-hint">Pick a tool, then click the sky to build!</span>
+    <button class="mini-btn" id="btn-pause" type="button">⏸ Pause</button>
+    <button class="mini-btn" id="btn-gravity" type="button">🌍 Earth 1x</button>
+    <button class="mini-btn" id="btn-sound" type="button">🔊 Sound on</button>
+  </div>
+</div>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
